@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="kk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ushqyn Project</title>
+<script>
+let th,lg;try{th=localStorage.getItem("theme");lg=localStorage.getItem("lang")}catch(e){}
+if(!th)th=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";
+document.documentElement.dataset.theme=th;
+</script>
+<style>
+:root{--bg:#f1f3f6;--panel:#fff;--ink:#16202c;--muted:#5d6b7c;--line:#d5dbe3;--accent:#1d4ed8;--accent-ink:#fff;--tg-track:#f4f6fc;--tg-thumb:#e3e8f3;--tg-on:#1a2230;--tg-off:#8793a6;--font:Calibri,Carlito,"Segoe UI",system-ui,sans-serif}
+:root[data-theme=dark]{--bg:#10151b;--panel:#1a2029;--ink:#e6ebf2;--muted:#93a1b3;--line:#2c3644;--accent:#6ea8ff;--accent-ink:#0b1220;--tg-track:#0b0f1d;--tg-thumb:#39426a;--tg-on:#fff;--tg-off:#8a92a8}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--font);min-height:100vh;display:flex;flex-direction:column}
+header{padding:14px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header b{font-size:1.3rem}header .sub{color:var(--muted);margin-right:auto}
+button{font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;padding:6px 12px;background:var(--panel)}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.tg{position:relative;display:grid;grid-template-columns:1fr 1fr;width:104px;height:44px;padding:4px;border-radius:999px;background:var(--tg-track);border:1px solid var(--line)}
+.tg button{position:relative;z-index:1;display:grid;place-items:center;padding:0;border:0;border-radius:999px;background:none;color:var(--tg-off)}
+.tg button[aria-pressed=true]{color:var(--tg-on)}
+.tg svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tg .thumb{position:absolute;top:4px;left:4px;width:calc(50% - 4px);height:calc(100% - 8px);border-radius:999px;background:var(--tg-thumb)}
+.tg[data-th=dark] .thumb{transform:translateX(100%)}
+.tg.anim .thumb{transition:transform .2s ease}
+@media (prefers-reduced-motion:reduce){.tg.anim .thumb{transition:none}}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{flex:1;width:100%;max-width:960px;margin:0 auto;padding:48px 24px}
+.hero{text-align:center;padding:24px 0 40px}
+.eyebrow{color:var(--muted);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.85rem;margin:0 0 12px}
+.hero h1{font-size:clamp(1.8rem,4.5vw,2.8rem);line-height:1.2;margin:0 0 16px}
+.lead{color:var(--muted);font-size:1.15rem;max-width:34em;margin:0 auto 24px}
+.btn{display:inline-block;font-weight:700;padding:10px 18px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);text-decoration:none}
+.btn.alt{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h3{margin:0 0 6px;font-size:1.05rem}.card p{margin:0;color:var(--muted)}
+section{margin-top:48px}h2{font-size:1.5rem;margin:0 0 12px}
+section>p{max-width:42em}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;overflow-x:auto;font:1rem ui-monospace,Consolas,monospace}
+footer{padding:14px 24px;border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:.95rem}
+</style></head><body>
+<header>
+  <b>Ushqyn Project</b><span class="sub" data-i="sub"></span>
+  <div class="seg" role="group" aria-label="Тіл / Язык / Language">
+    <button type="button" data-l="kk">Қаз</button><button type="button" data-l="ru">Рус</button><button type="button" data-l="en">Eng</button>
+  </div>
+  <div id="theme" class="tg" role="group" aria-label="Theme">
+    <span class="thumb"></span>
+    <button id="t-light" type="button" aria-label="Light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button>
+    <button id="t-dark" type="button" aria-label="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <p class="eyebrow">Ushqyn Project</p>
+    <h1 data-i="motto"></h1>
+    <p class="lead" data-i="lead"></p>
+    <a class="btn" href="#run" data-i="run"></a>
+    <a class="btn alt" id="repo" href="#" hidden data-i="code"></a>
+  </div>
+  <div class="cards">
+    <div class="card"><h3 data-i="c1t"></h3><p data-i="c1d"></p></div>
+    <div class="card"><h3 data-i="c2t"></h3><p data-i="c2d"></p></div>
+    <div class="card"><h3 data-i="c3t"></h3><p data-i="c3d"></p></div>
+  </div>
+  <section><h2 data-i="audT"></h2><p data-i="audD"></p></section>
+  <section><h2 data-i="nowT"></h2><p data-i="nowD"></p></section>
+  <section><h2 data-i="roadT"></h2>
+    <div class="cards">
+      <div class="card"><h3>1</h3><p data-i="r1"></p></div>
+      <div class="card"><h3>2</h3><p data-i="r2"></p></div>
+      <div class="card"><h3>3</h3><p data-i="r3"></p></div>
+    </div>
+  </section>
+  <section id="run"><h2 data-i="runT"></h2><p data-i="runD"></p>
+<pre>cd app
+python app.py</pre></section>
+</main>
+<footer data-i="motto"></footer>
+<script>
+const T={
+kk:{sub:"Шағын бизнеске киберқауіпсіздік",motto:"Киберқауіпсіздік әркімге қолжетімді болуы керек",lead:"Ushqyn Project — ақпараттық қауіпсіздікке үлкен қаражат бөле алмайтын шағын бизнеске арналған қарапайым қорғаныс құралы.",run:"Қалай іске қосу",code:"GitHub-тағы код",
+c1t:"Қарапайым",c1d:"Логты жүктеңіз немесе демоны іске қосыңыз, есеп дайын.",c2t:"Құпия",c2d:"Файл сіздің компьютеріңізде өңделеді, одан шықпайды.",c3t:"Тегін",c3d:"Тек Python 3 керек. Ештеңе орнату қажет емес.",
+audT:"Кімге арналған",audD:"Қауіпсіздік маманын ұстауға немесе қымбат аудитке бюджеті жетпейтін шағын бизнеске. Мұндай компаниялардың клиент базасы мен серверлері де хакерлерге қызық.",
+nowT:"Қазір не істейді",nowD:"Mini-SIEM SSH журналдарынан құпиясөзді іріктеу шабуылдарын табады: брутфорс, логиндерді іріктеу, іріктеуден кейінгі сәтті кіру, root кіруі. Жергілікті көмекші есепті түсіндіреді, аккаунтта 2FA бар, интерфейс қазақша, орысша және ағылшынша.",
+roadT:"Болашақта",r1:"Смартфон қолданбасы шыққаннан кейін биометрия арқылы кіру.",r2:"ЖИ-көмекші: осалдықтарды басшыға қарапайым тілмен түсіндіреді, өзі іздейді және ай сайын қауіпсіздік аудитін жүргізеді.",r3:"Толыққанды ЖИ-пентестер: біздің жобаның эксклюзивті артықшылығы.",
+runT:"Іске қосу",runD:"GitHub Pages-тегі бұл сайт жобамен танысу үшін ғана. Mini-SIEM Python-серверде жұмыс істейді, сондықтан оны өз компьютеріңізде іске қосыңыз:"},
+ru:{sub:"Кибербезопасность для малого бизнеса",motto:"Кибербезопасность должна быть доступной каждому",lead:"Ushqyn Project — простой инструмент защиты для малых бизнесов, у которых нет больших средств на информационную безопасность.",run:"Как запустить",code:"Код на GitHub",
+c1t:"Просто",c1d:"Загрузите лог или запустите демо, и отчёт готов.",c2t:"Приватно",c2d:"Файл обрабатывается на вашем компьютере и не покидает его.",c3t:"Бесплатно",c3d:"Нужен только Python 3. Ничего устанавливать не надо.",
+audT:"Для кого",audD:"Для малого бизнеса, которому не хватает бюджета на специалиста по безопасности и дорогой аудит. Клиентская база и серверы таких компаний тоже интересны хакерам.",
+nowT:"Что умеет сейчас",nowD:"Mini-SIEM находит в журналах SSH атаки подбора паролей: брутфорс, перебор логинов, успешный вход после перебора, вход под root. Локальный помощник объясняет отчёт, в аккаунте есть 2FA, интерфейс на казахском, русском и английском.",
+roadT:"Что дальше",r1:"Вход по биометрии после выхода приложения на смартфонах.",r2:"ИИ-помощник: объясняет руководителю уязвимости простыми словами, сам их находит и проводит ежемесячные аудиты безопасности.",r3:"Полноценный ИИ-пентестер: эксклюзив нашего проекта.",
+runT:"Запуск",runD:"Этот сайт на GitHub Pages нужен только для знакомства с проектом. Mini-SIEM работает на Python-сервере, поэтому запускайте его у себя на компьютере:"},
+en:{sub:"Cybersecurity for small business",motto:"Cybersecurity should be accessible to everyone",lead:"Ushqyn Project is a simple protection tool for small businesses that cannot afford a large information security budget.",run:"How to run",code:"Code on GitHub",
+c1t:"Simple",c1d:"Upload a log or run the demo, and the report is ready.",c2t:"Private",c2d:"The file is processed on your computer and never leaves it.",c3t:"Free",c3d:"Only Python 3 is needed. Nothing to install.",
+audT:"Who it is for",audD:"Small businesses that cannot afford a security specialist or an expensive audit. Their customer data and servers are just as interesting to hackers.",
+nowT:"What it does today",nowD:"Mini-SIEM finds password-guessing attacks in SSH logs: brute force, username spraying, a successful login after brute force, root login. A local assistant explains the report, accounts have 2FA, and the interface is in Kazakh, Russian and English.",
+roadT:"What is next",r1:"Biometric login once the smartphone app is released.",r2:"An AI assistant that explains server vulnerabilities to the manager in plain words, finds them by itself and runs monthly security audits.",r3:"A full AI pentester, exclusive to our project.",
+runT:"Running it",runD:"This GitHub Pages site is only an introduction to the project. Mini-SIEM runs on a Python server, so start it on your own computer:"}};
+const $=s=>document.querySelector(s);
+function setLang(l){if(!T[l])l="kk";document.documentElement.lang=l;
+document.querySelectorAll("[data-i]").forEach(e=>{e.textContent=T[l][e.dataset.i]});
+document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===l)));
+try{localStorage.setItem("lang",l)}catch(e){}}
+function setTheme(t){document.documentElement.dataset.theme=t;$("#theme").dataset.th=t;
+$("#t-light").setAttribute("aria-pressed",String(t==="light"));$("#t-dark").setAttribute("aria-pressed",String(t==="dark"));
+try{localStorage.setItem("theme",t)}catch(e){}}
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+$("#t-light").onclick=()=>setTheme("light");$("#t-dark").onclick=()=>setTheme("dark");
+setLang(lg);setTheme(th);requestAnimationFrame(()=>$("#theme").classList.add("anim"));
+const h=location.hostname;
+if(h.endsWith(".github.io")){const r=location.pathname.split("/")[1];if(r){$("#repo").href="https://github.com/"+h.split(".")[0]+"/"+r;$("#repo").hidden=false}}
+</script>
+</body></html>
